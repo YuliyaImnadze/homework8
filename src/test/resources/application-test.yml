@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: homework8
+  datasource:
+    url: jdbc:postgresql://localhost:5432/limits
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    baseline-on-migrate: true
+    locations: classpath:/db/migration
+
+limits:
+  default-daily-limit: 10000.00
+  increase-interval-months: 2
+
+logging:
+  level:
+    root: INFO
+    com.example.homework8: DEBUG
